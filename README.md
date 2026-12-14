@@ -4,6 +4,7 @@
 >
 > Wazuh SIEM · FastAPI · PostgreSQL 17 · React 18 / TypeScript · Docker · Active Response Containment
 
+[![SentinelX CI](https://github.com/bhanuteja05/sentinelx-soc/actions/workflows/ci.yml/badge.svg)](https://github.com/bhanuteja05/sentinelx-soc/actions/workflows/ci.yml)
 [![Backend Tests](https://img.shields.io/badge/backend%20tests-272%20passed-brightgreen.svg)](#22-testing)
 [![Frontend](https://img.shields.io/badge/frontend-React%2018%20%7C%20Vite%208-blue.svg)](#5-technology-stack)
 [![SIEM](https://img.shields.io/badge/SIEM-Wazuh%204.14-orange.svg)](#12-wazuh-setup)

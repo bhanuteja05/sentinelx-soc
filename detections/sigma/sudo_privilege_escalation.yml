@@ -1,0 +1,23 @@
+title: Sudo Privilege Escalation to Root Shell
+id: c419a7e2-51f6-4b88-90aa-18c0e411c303
+status: stable
+description: Detects interactive root shell escalation or suspicious NOPASSWD sudo execution events on Linux hosts.
+author: Vadlakonda Bhanu Teja
+date: 2026-10-01
+tags:
+  - attack.privilege_escalation
+  - attack.t1548.003
+logsource:
+  product: linux
+  service: sudo
+detection:
+  selection:
+    command|contains:
+      - '/bin/bash'
+      - '/bin/sh'
+      - 'visudo'
+    target_user: root
+  condition: selection
+falsepositives:
+  - Authorized interactive maintenance by system administrators
+level: medium

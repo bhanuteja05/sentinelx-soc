@@ -1,0 +1,22 @@
+title: SSH Brute Force Authentication Failures
+id: 7f82a1e4-32b0-4e15-9b48-8d71a420c101
+status: stable
+description: Detects multiple failed SSH authentication attempts from a single source IP within a short window, matching SentinelX Wazuh rule correlation.
+author: Vadlakonda Bhanu Teja
+date: 2026-10-01
+tags:
+  - attack.credential_access
+  - attack.t1110.001
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    message|contains:
+      - 'Failed password'
+      - 'authentication failure'
+  condition: selection | count(src_ip) by src_ip >= 5
+  timeframe: 2m
+falsepositives:
+  - Misconfigured automation scripts or expired SSH keys
+level: high

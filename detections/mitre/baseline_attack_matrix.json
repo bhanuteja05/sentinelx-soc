@@ -1,0 +1,29 @@
+{
+  "matrix": "MITRE ATT&CK Enterprise v14 (SentinelX Baseline)",
+  "covered_techniques": [
+    {
+      "technique_id": "T1110.001",
+      "tactic": "credential-access",
+      "name": "Brute Force: Password Guessing",
+      "detection_artifact": "detections/sigma/ssh_brute_force.yml"
+    },
+    {
+      "technique_id": "T1059.001",
+      "tactic": "execution",
+      "name": "Command and Scripting Interpreter: PowerShell",
+      "detection_artifact": "detections/sigma/suspicious_encoded_powershell.yml"
+    },
+    {
+      "technique_id": "T1548.003",
+      "tactic": "privilege-escalation",
+      "name": "Abuse Elevation Control Mechanism: Sudo and Sudo Caching",
+      "detection_artifact": "detections/sigma/sudo_privilege_escalation.yml"
+    },
+    {
+      "technique_id": "T1505.003",
+      "tactic": "persistence",
+      "name": "Server Software Component: Web Shell",
+      "detection_artifact": "detections/yara/webshell_generic_php.yar"
+    }
+  ]
+}
